@@ -141,6 +141,19 @@ ul{list-style:none}
 .plan .hueco{aspect-ratio:4/5;width:60%;max-width:230px;margin:0 auto 8px}
 .precio{font:700 50px Fraunces,serif;text-align:center;margin-top:8px;color:var(--tinta)}
 .precio small{display:block;font:400 14px Nunito,sans-serif;opacity:.65}
+.eleccion{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin:14px auto 18px;max-width:520px}
+.eleccion a{display:block;text-decoration:none;color:var(--tinta);background:var(--papel);border:2px solid var(--linea);border-radius:18px;padding:10px 8px;text-align:center;line-height:1.25;font-weight:700;font-size:14px}
+.eleccion a b{display:block;font:700 22px Fraunces,serif;color:var(--verde2);margin-top:2px}
+.eleccion a.rec{border:3px solid var(--verde);background:#fff;box-shadow:0 10px 24px -14px rgba(224,69,123,.7)}
+.eleccion .tag{display:inline-block;background:var(--verde);color:#fff;font-size:10.5px;letter-spacing:.04em;padding:2px 8px;border-radius:99px;margin-bottom:3px}
+@media(min-width:700px){.eleccion{display:none}}
+@keyframes llamar{0%,100%{box-shadow:0 30px 60px -26px rgba(224,69,123,.65),0 0 0 0 rgba(224,69,123,.55)}50%{box-shadow:0 30px 60px -26px rgba(224,69,123,.65),0 0 0 14px rgba(224,69,123,0)}}
+.plan.top.llamar{animation:llamar 1.1s ease-out 2}
+dialog#oferta{max-height:calc(100dvh - 24px);overflow:auto;padding:28px 18px 20px}
+dialog#oferta .precio{font-size:44px;margin-top:4px}
+dialog#oferta .boton{margin-top:14px;padding:16px 18px;font-size:17px}
+dialog#oferta .boton.sec{font-size:15px;margin-top:12px;padding:13px 14px;line-height:1.3}
+#oferta-cerrar{position:absolute;top:6px;right:8px;background:none;border:0;font-size:28px;line-height:1;color:var(--verde2);cursor:pointer;padding:6px 12px}
 .bono-caja{background:#fff0e6;border:1px dashed var(--terra);border-radius:16px;padding:12px 15px;margin-top:12px;font-size:15px}
 .bono-caja b{color:#d8622f}
 .garantia{display:grid;gap:22px;align-items:center;max-width:760px;margin:0 auto}
@@ -366,8 +379,12 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
   <div class="caja" style="max-width:860px">
     <h2>Elige tu plan</h2>
     <p class="intro">Pagas una sola vez y es tuyo. Sin suscripción.</p>
+    <div class="eleccion">
+      <a class="rec" href="#plan-completo"><span class="tag">RECOMENDADO</span><br>Plan Completo<b>US$ 9,90</b></a>
+      <a href="#plan-basico">Plan Básico<b>US$ 4,90</b></a>
+    </div>
     <div class="planes">
-      <div class="plan top">
+      <div class="plan top" id="plan-completo">
         <span class="sello" style="align-self:center;background:var(--verde);color:#fff;border-color:var(--verde)">EL MÁS COMPLETO</span>
         <div class="hueco">plan-completo<img src="./assets/plan-completo.webp" alt="Plan Completo: 40 fichas, guía por semana y 4 regalos" loading="lazy" decoding="async" onerror="this.remove()"></div>
         <h3>PLAN COMPLETO</h3>
@@ -381,7 +398,7 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
         <div class="precio">US$ 9,90<small>pago único</small></div>
         <a class="boton" data-plan="completo" href="#planes">QUIERO EL PLAN COMPLETO</a>
       </div>
-      <div class="plan">
+      <div class="plan" id="plan-basico">
         <h3>PLAN BÁSICO</h3>
         <ul class="check" style="margin-top:12px">
           <li><b>Las 40 fichas</b> en PDF</li>
@@ -451,22 +468,23 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
 <dialog id="ver"><img id="ver-img" src="" alt=""><button type="button" id="ver-cerrar">Cerrar</button></dialog>
 
 <dialog id="oferta">
+  <button type="button" id="oferta-cerrar" aria-label="Cerrar">&times;</button>
   <div class="centro">
     <h3 style="font-size:22px">Espera: llévate el Completo con descuento</h3>
     <p style="margin-top:10px">Las 40 fichas más los 4 regalos.</p>
-    <div class="precio">US$ 6,90</div>
+    <div class="precio">US$ 6,90<small>pago único</small></div>
     <p class="mini">En lugar de US$ 9,90</p>
     <a class="boton" data-plan="descuento" href="#planes">SÍ, QUIERO EL COMPLETO</a>
-    <a class="mini" data-plan="basico" href="#planes" style="display:block;margin-top:20px;color:inherit">No, gracias. Sigo con el Básico por US$ 4,90</a>
+    <a class="boton sec" data-plan="basico" href="#planes">No, gracias. Sigo con el Básico por US$ 4,90</a>
   </div>
 </dialog>
 
 <script>
 // COLE AQUI os links da Hotmart (1 produto, 3 ofertas). Conferir o off= de cada botão e o preço no checkout.
 const CHECKOUT = {
-  completo: "",   // US$ 9,90
-  basico: "",     // US$ 4,90
-  descuento: ""   // US$ 6,90 (janela do Básico)
+  completo: "https://pay.hotmart.com/W109069372B?off=1nh5fb90&checkoutMode=10",   // US$ 9,90
+  basico: "https://pay.hotmart.com/W109069372B?off=nyhcvw9c&checkoutMode=10",     // US$ 4,90
+  descuento: "https://pay.hotmart.com/W109069372B?off=bj9ubcae&checkoutMode=10"   // US$ 6,90 (janela do Básico)
 };
 
 // Fichas de muestra: 10 (5 por fileira). Ver PROMPT-fichas-carrossel-brotita.md
@@ -533,7 +551,12 @@ document.querySelectorAll('[data-plan]').forEach(a => {
 
 const oferta = document.getElementById('oferta');
 document.getElementById('btn-basico').addEventListener('click', () => oferta.showModal());
-oferta.addEventListener('click', e => { if(e.target === oferta || e.target.closest('a')) oferta.close(); });
+document.getElementById('oferta-cerrar').addEventListener('click', () => oferta.close());
+oferta.addEventListener('click', e => {
+  if(e.target.closest('a')) return oferta.close();
+  const r = oferta.getBoundingClientRect();
+  if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) oferta.close();
+});
 
 // Botões que não são dos planos levam à seção dos planos
 document.querySelectorAll('a[href="#planes"]:not([data-plan])').forEach(a => a.addEventListener('click', e => {
@@ -541,6 +564,16 @@ document.querySelectorAll('a[href="#planes"]:not([data-plan])').forEach(a => a.a
   const t = document.getElementById('planes');
   const go = () => scrollTo({top: t.getBoundingClientRect().top + scrollY - 6, behavior:'instant'});
   go(); setTimeout(go, 250); setTimeout(go, 800);
+  // chama a atenção para o Completo (2 pulsos)
+  const top = document.getElementById('plan-completo');
+  top.classList.remove('llamar'); void top.offsetWidth; setTimeout(() => top.classList.add('llamar'), 500);
+}));
+
+// Os dois cartões do resumo (celular) levam ao plano escolhido
+document.querySelectorAll('.eleccion a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const t = document.querySelector(a.getAttribute('href'));
+  scrollTo({top: t.getBoundingClientRect().top + scrollY - 10, behavior:'smooth'});
 }));
 
 // Barra fixa no celular: aparece depois do topo e some nos planos
