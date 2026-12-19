@@ -14,6 +14,7 @@
 <style>
 :root{--fondo:#fff7f9;--papel:#fffdfd;--tinta:#3d2230;--verde:#e0457b;--verde2:#b02b5c;--hoja:#3fa34d;--suave:#ffecf2;--durazno:#ffb28a;--terra:#f08a5d;--linea:#f6d3de;--sombra:0 18px 44px -20px rgba(176,43,92,.38)}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{background:var(--fondo);color:var(--tinta);font:400 17px/1.65 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,.display{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;letter-spacing:-.01em}
@@ -135,6 +136,35 @@ ul{list-style:none}
 
 /* planes */
 .planes{display:grid;gap:16px;align-items:start}
+/* oferta comercial */
+:root{--vino:#5e1a3e;--vino2:#7a1f45;--crema:#fff8ec;--oro:#c9a24a;--ok:#2e7d32;--okfondo:#e7f5e9}
+.barra-oferta{background:var(--vino);color:#fff;font:800 14px/1.3 Nunito,system-ui,sans-serif;letter-spacing:.06em;text-align:center;padding:10px 12px;width:100%;border-bottom:2px solid var(--oro)}
+@media(min-width:700px){.barra-oferta{font-size:15px}}
+.valor{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px}
+.valor s{color:#8a8a8a;font-weight:700;font-size:15px}
+.incl{display:inline-block;background:var(--okfondo);color:var(--ok);font-weight:800;font-size:12px;letter-spacing:.04em;border:1px solid #b9e0bf;border-radius:99px;padding:5px 12px;line-height:1.25}
+.regalos-total{margin:22px auto 0;max-width:620px;background:var(--crema);color:var(--tinta);border:2px solid var(--oro);border-radius:22px;padding:18px 20px;text-align:center;box-shadow:0 20px 40px -22px rgba(0,0,0,.5)}
+.regalos-total h3{color:var(--vino2);font-size:22px}
+.regalos-total p{margin-top:4px;font-weight:700}
+.regalos-total .valor s{font-size:16px}
+.plan.top{padding-top:0;overflow:hidden}
+.cinta{margin:0 -22px 16px;background:var(--vino);color:#fff;text-align:center;font:800 14px Nunito,sans-serif;letter-spacing:.12em;padding:10px;border-bottom:2px solid var(--oro)}
+.ancla{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:14px}
+.ancla s{color:#8a8a8a;font:700 21px Fraunces,serif}
+.sello-ahorro{background:var(--ok);color:#fff;font:800 13px Nunito,sans-serif;letter-spacing:.05em;border-radius:99px;padding:5px 12px}
+.plan.top .precio{font-size:58px;line-height:1.05;color:var(--vino2)}
+.ahorro{text-align:center;color:var(--ok);font-weight:800;font-size:16px;margin-top:2px}
+.condiciones{text-align:center;font-size:14.5px;font-weight:700;opacity:.8;margin-top:4px}
+.regalos-caja{background:#ffe4ee;border:1px solid #f5b8cd;border-radius:16px;padding:12px 15px;margin-top:12px;font-size:15px}
+.regalos-caja b{display:block;color:var(--verde2);font-size:14.5px;letter-spacing:.02em;margin-bottom:2px}
+.empujon{text-align:center;font-size:15px;font-weight:700;margin-top:14px;color:var(--vino2)}
+.plan .boton{margin-top:14px}
+.boton.sec{border-width:2px;padding:16px 22px}
+.boton.sec:hover{background:#fff0f5}
+.exclusivo{font-size:13px;font-weight:800;color:var(--verde2);margin-top:10px;letter-spacing:.02em}
+.seguro{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:14px;font-size:13.5px;font-weight:700}
+.seguro li{position:relative;padding-left:22px;line-height:1.3}
+.seguro li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800}
 .plan{background:var(--papel);border:2px solid var(--linea);border-radius:28px;padding:22px;display:flex;flex-direction:column;color:var(--tinta);box-shadow:0 18px 40px -28px rgba(176,43,92,.6)}
 .plan.top{border:3px solid var(--verde);box-shadow:0 30px 60px -26px rgba(224,69,123,.65);position:relative}
 .plan h3{text-align:center;color:var(--verde2)}
@@ -177,7 +207,7 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
 
 @media(min-width:700px){
   .cuadricula{grid-template-columns:repeat(3,1fr)}
-  .planes{grid-template-columns:1fr 1fr}.planes .top{order:2}
+  .planes{grid-template-columns:1fr 1fr}
   .modulos{grid-template-columns:repeat(4,1fr)}
   .bonos{grid-template-columns:repeat(4,1fr)}
   .dos{grid-template-columns:1.1fr .9fr}
@@ -188,6 +218,9 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
 </style>
 </head>
 <body>
+
+<!-- 0. BARRA DE OFERTA (la fecha se completa con la fecha local de la visitante) -->
+<div class="barra-oferta" id="barra-oferta">OFERTA DE HOY</div>
 
 <!-- 1. TOPO -->
 <section class="centro hero">
@@ -352,10 +385,15 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
     <h2>4 regalos <em>incluidos</em></h2>
     <p class="intro" style="color:#fff">Para que llegues organizada a cada cita y a la hora del parto.</p>
     <div class="bonos">
-      <div class="it"><div class="hueco">bonus-01<img src="./assets/bonus-01.webp" alt="Regalo 1" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 1</span><h3>Calendario de 40 semanas</h3><p>Marca tus fichas y tus citas semana a semana.</p><span class="gratis">Incluido en el Completo</span></div>
-      <div class="it"><div class="hueco">bonus-02<img src="./assets/bonus-02.webp" alt="Regalo 2" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 2</span><h3>Plan de parto para completar</h3><p>Tus preferencias en una hoja para llevar a tu cita.</p><span class="gratis">Incluido en el Completo</span></div>
-      <div class="it"><div class="hueco">bonus-03<img src="./assets/bonus-03.webp" alt="Regalo 3" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 3</span><h3>¿Ya es hora de ir al hospital?</h3><p>Señales de alerta a la mano. No sustituye a tu equipo médico.</p><span class="gratis">Incluido en el Completo</span></div>
-      <div class="it"><div class="hueco">bonus-04<img src="./assets/bonus-04.webp" alt="Regalo 4" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 4</span><h3>Cartas de bolsillo</h3><p>Posiciones y respiración para tener a la vista.</p><span class="gratis">Incluido en el Completo</span></div>
+      <div class="it"><div class="hueco">bonus-01<img src="./assets/bonus-01.webp" alt="Regalo 1" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 1</span><h3>Calendario de 40 semanas</h3><p>Marca tus fichas y tus citas semana a semana.</p><div class="valor"><s class="ref-regalo" hidden>US$ 7,90</s><span class="incl">INCLUIDO SIN COSTO ADICIONAL</span></div></div>
+      <div class="it"><div class="hueco">bonus-02<img src="./assets/bonus-02.webp" alt="Regalo 2" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 2</span><h3>Plan de parto para completar</h3><p>Tus preferencias en una hoja para llevar a tu cita.</p><div class="valor"><s class="ref-regalo" hidden>US$ 5,90</s><span class="incl">INCLUIDO SIN COSTO ADICIONAL</span></div></div>
+      <div class="it"><div class="hueco">bonus-03<img src="./assets/bonus-03.webp" alt="Regalo 3" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 3</span><h3>¿Ya es hora de ir al hospital?</h3><p>Señales de alerta a la mano. No sustituye a tu equipo médico.</p><div class="valor"><s class="ref-regalo" hidden>US$ 4,90</s><span class="incl">INCLUIDO SIN COSTO ADICIONAL</span></div></div>
+      <div class="it"><div class="hueco">bonus-04<img src="./assets/bonus-04.webp" alt="Regalo 4" loading="lazy" decoding="async" onerror="this.remove()"></div><span class="tag">Regalo 4</span><h3>Cartas de bolsillo</h3><p>Posiciones y respiración para tener a la vista.</p><div class="valor"><s class="ref-regalo" hidden>US$ 6,90</s><span class="incl">INCLUIDO SIN COSTO ADICIONAL</span></div></div>
+    </div>
+    <div class="regalos-total">
+      <h3>¡Llévate los 4 regalos sin costo adicional!</h3>
+      <p>Exclusivos del Plan Completo.</p>
+      <div class="valor ref-regalo" hidden><s>Valor por separado: US$ 25,60</s><span class="incl">GRATIS CON EL PLAN COMPLETO</span></div>
     </div>
   </div>
 </section>
@@ -385,7 +423,7 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
     </div>
     <div class="planes">
       <div class="plan top" id="plan-completo">
-        <span class="sello" style="align-self:center;background:var(--verde);color:#fff;border-color:var(--verde)">EL MÁS COMPLETO</span>
+        <div class="cinta">NUESTRA RECOMENDACIÓN</div>
         <div class="hueco">plan-completo<img src="./assets/plan-completo.webp" alt="Plan Completo: 40 fichas, guía por semana y 4 regalos" loading="lazy" decoding="async" onerror="this.remove()"></div>
         <h3>PLAN COMPLETO</h3>
         <ul class="check" style="margin-top:12px">
@@ -394,9 +432,14 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
           <li><b>Guía por semana:</b> tu semana y tus fichas</li>
           <li>Para imprimir o ver en el celular</li>
         </ul>
-        <div class="bono-caja"><b>+ 4 regalos:</b> Calendario de 40 semanas, Plan de parto, ¿Ya es hora de ir al hospital? y Cartas de bolsillo</div>
-        <div class="precio">US$ 9,90<small>pago único</small></div>
+        <div class="regalos-caja"><b>+ 4 REGALOS INCLUIDOS SIN COSTO ADICIONAL</b>Calendario de 40 semanas, Plan de parto, ¿Ya es hora de ir al hospital? y Cartas de bolsillo</div>
+        <div class="ancla ref-completo" hidden><s id="ref-precio">US$ 39,00</s><span class="sello-ahorro" id="ref-pct">AHORRA UN 74%</span></div>
+        <div class="precio">US$ 9,90</div>
+        <p class="ahorro ref-completo" id="ref-ahorro" hidden>Ahorras US$ 29,10</p>
+        <p class="condiciones">Pago único · Acceso inmediato · Sin mensualidades.</p>
+        <p class="empujon">Por solo US$ 5 más que el Plan Básico, llévate el paquete completo con los 4 regalos.</p>
         <a class="boton" data-plan="completo" href="#planes">QUIERO EL PLAN COMPLETO</a>
+        <ul class="seguro"><li>Pago seguro</li><li>Acceso digital inmediato</li><li>Sin suscripciones</li><li>Garantía de devolución de 7 días</li></ul>
       </div>
       <div class="plan" id="plan-basico">
         <h3>PLAN BÁSICO</h3>
@@ -405,10 +448,18 @@ dialog::backdrop{background:rgba(60,15,35,.72)}
           <li>Semáforo de seguridad en cada ficha</li>
           <li>Antes de empezar + guía por semana</li>
           <li>Para imprimir o ver en el celular</li>
-          <li class="no">Los 4 regalos</li>
         </ul>
-        <div class="precio">US$ 4,90<small>pago único</small></div>
-        <button class="boton sec" id="btn-basico" type="button">Quiero el Básico</button>
+        <p class="exclusivo">No incluye (exclusivo del Plan Completo):</p>
+        <ul class="check">
+          <li class="no">Calendario de 40 semanas</li>
+          <li class="no">Plan de parto para completar</li>
+          <li class="no">¿Ya es hora de ir al hospital?</li>
+          <li class="no">Cartas de bolsillo</li>
+        </ul>
+        <div class="precio">US$ 4,90</div>
+        <p class="condiciones">Pago único · Acceso inmediato.</p>
+        <button class="boton sec" id="btn-basico" type="button">QUIERO EL PLAN BÁSICO</button>
+        <ul class="seguro"><li>Pago seguro</li><li>Acceso digital inmediato</li><li>Sin suscripciones</li><li>Garantía de devolución de 7 días</li></ul>
       </div>
     </div>
     <p class="mini">El precio puede mostrarse en tu moneda local al pagar.</p>
@@ -486,6 +537,43 @@ const CHECKOUT = {
   basico: "https://pay.hotmart.com/W109069372B?off=nyhcvw9c&checkoutMode=10",     // US$ 4,90
   descuento: "https://pay.hotmart.com/W109069372B?off=bj9ubcae&checkoutMode=10"   // US$ 6,90 (janela do Básico)
 };
+
+// CONFIGURAÇÃO COMERCIAL (só ativar o que for verdadeiro e comprovável)
+const OFERTA = {
+  // true SOMENTE se os regalos forem (ou tiverem sido) vendidos separadamente por estes preços.
+  // false: mostra "INCLUIDO SIN COSTO ADICIONAL" sem preço riscado.
+  preciosRegalosValidados: false,
+  // true SOMENTE se o Plan Completo tiver sido realmente vendido pelo preço de referência.
+  // false: mostra só US$ 9,90, sem preço riscado, selo de % nem "Ahorras".
+  referenciaCompletoValida: false,
+  precioReferenciaCompleto: 39.00,
+  precioCompleto: 9.90,
+  // Promoção com encerramento real: último dia no formato "AAAA-MM-DD". Nesse dia a barra mostra
+  // "OFERTA SOLO POR HOY · DD/MM/AAAA". Depois dele NÃO reinicia: volta para "OFERTA DE HOY".
+  // Vazio = barra padrão "OFERTA DE HOY · {data local}".
+  finPromocion: ""
+};
+(function(){
+  const dd = n => String(n).padStart(2,'0');
+  const hoy = new Date();
+  const fmt = d => dd(d.getDate()) + '/' + dd(d.getMonth()+1) + '/' + d.getFullYear();
+  const iso = hoy.getFullYear() + '-' + dd(hoy.getMonth()+1) + '-' + dd(hoy.getDate());
+  const barra = document.getElementById('barra-oferta');
+  barra.textContent = (OFERTA.finPromocion && OFERTA.finPromocion === iso ? 'OFERTA SOLO POR HOY · ' : 'OFERTA DE HOY · ') + fmt(hoy);
+
+  const usd = n => 'US$ ' + n.toFixed(2).replace('.', ',');
+  if(OFERTA.preciosRegalosValidados){
+    document.querySelectorAll('.ref-regalo').forEach(el => el.hidden = false);
+    document.querySelectorAll('.bonos .incl').forEach(el => el.textContent = 'GRATIS CON EL PLAN COMPLETO');
+  }
+  const ref = OFERTA.precioReferenciaCompleto, pre = OFERTA.precioCompleto;
+  if(OFERTA.referenciaCompletoValida && ref > pre){
+    document.getElementById('ref-precio').textContent = usd(ref);
+    document.getElementById('ref-pct').textContent = 'AHORRA UN ' + Math.floor((ref - pre) / ref * 100) + '%';
+    document.getElementById('ref-ahorro').textContent = 'Ahorras ' + usd(ref - pre);
+    document.querySelectorAll('.ref-completo').forEach(el => el.hidden = false);
+  }
+})();
 
 // Fichas de muestra: 10 (5 por fileira). Ver PROMPT-fichas-carrossel-brotita.md
 const FICHAS = [
